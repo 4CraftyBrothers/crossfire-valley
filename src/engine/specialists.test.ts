@@ -76,6 +76,16 @@ describe('Book III specialists', () => {
     expect(attackableTargets(s, wall, 2, 2, false)).toHaveLength(0);
     expect(attack(s, at(s, 1, 2), wall.id).events.filter((e) => e.type === 'damage')).toHaveLength(1);
   });
+
+  it('walls alone don’t keep a beaten side in the game', () => {
+    const s = game([
+      { type: 'heavyTank', owner: 'red', x: 1, y: 2 },
+      { type: 'infantry', owner: 'blue', x: 2, y: 2 },
+      { type: 'barricade', owner: 'blue', x: 6, y: 3 },
+    ]);
+    at(s, 2, 2).hp = 10;
+    expect(attack(s, at(s, 1, 2), at(s, 2, 2).id).state.winner).toBe('red');
+  });
 });
 
 describe('Book III terrain', () => {

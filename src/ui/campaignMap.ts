@@ -1,3 +1,4 @@
+import type { Book } from '../campaign/books';
 import type { Act } from '../campaign/missions';
 import { MISSIONS } from '../campaign/missions';
 
@@ -20,10 +21,10 @@ const TOP = 86;
 const STEP = 100;
 const R = 21;
 
-type Glyph = 'tree' | 'hill' | 'peak' | 'wave' | 'palm';
+type Glyph = 'tree' | 'hill' | 'peak' | 'wave' | 'palm' | 'crater' | 'crystal';
 
 /** Act regions per map theme: ground tint, and the glyph scattered over it. */
-const THEMES: Record<'valley' | 'coast', { fill: string; edge: string; glyph: Glyph }[]> = {
+const THEMES: Record<Book['theme'], { fill: string; edge: string; glyph: Glyph }[]> = {
   valley: [
     { fill: '#2f4a33', edge: '#3c5c40', glyph: 'tree' },
     { fill: '#4a4232', edge: '#5d533e', glyph: 'hill' },
@@ -34,11 +35,16 @@ const THEMES: Record<'valley' | 'coast', { fill: string; edge: string; glyph: Gl
     { fill: '#274259', edge: '#335470', glyph: 'wave' },
     { fill: '#33394a', edge: '#454e5f', glyph: 'peak' },
   ],
+  ash: [
+    { fill: '#3f3a38', edge: '#544d49', glyph: 'crater' },
+    { fill: '#4b3a30', edge: '#63503f', glyph: 'crystal' },
+    { fill: '#3a2826', edge: '#5a3a33', glyph: 'crater' },
+  ],
 };
 
 export interface MapBook {
   acts: Act[];
-  theme: 'valley' | 'coast';
+  theme: Book['theme'];
 }
 
 function el<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number>): SVGElementTagNameMap[K] {
@@ -86,6 +92,18 @@ function glyph(kind: Glyph, x: number, y: number, s: number): SVGElement {
     );
   } else if (kind === 'wave') {
     g.append(el('path', { d: 'M-12 0 Q-6 -5 0 0 T12 0', stroke: '#8fb6d4', 'stroke-width': 2, fill: 'none' }));
+  } else if (kind === 'crater') {
+    g.append(
+      el('path', { d: 'M-14 7 L-5 -7 L5 -7 L14 7 Z', fill: '#2a2423' }),
+      el('path', { d: 'M-5 -7 Q0 -3 5 -7 Z', fill: '#ff7a2a' }),
+      el('path', { d: 'M-1 -9 Q-4 -14 1 -18', stroke: '#8a817c', 'stroke-width': 2, fill: 'none', opacity: 0.6 }),
+    );
+  } else if (kind === 'crystal') {
+    g.append(
+      el('path', { d: 'M-9 6 L-6 -5 L-2 6 Z', fill: '#4f8f9c' }),
+      el('path', { d: 'M-3 6 L1 -10 L6 6 Z', fill: '#7fd6e8' }),
+      el('path', { d: 'M4 6 L8 -3 L11 6 Z', fill: '#4f8f9c' }),
+    );
   } else if (kind === 'palm') {
     g.append(
       el('path', { d: 'M0 8 Q2 0 0 -6', stroke: '#6e5a3e', 'stroke-width': 2, fill: 'none' }),

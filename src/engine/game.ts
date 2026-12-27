@@ -330,7 +330,7 @@ function checkRout(state: GameState, events: GameEvent[]): void {
   for (const player of ['red', 'blue'] as PlayerId[]) {
     const lostLinchpin =
       state.linchpin?.includes(player) && !state.units.some((u) => u.owner === player && modsOf(u.type).linchpin);
-    if (lostLinchpin || !state.units.some((u) => u.owner === player)) {
+    if (lostLinchpin || !state.units.some((u) => u.owner === player && !modsOf(u.type).inert)) {
       state.winner = enemyOf(player);
       events.push({ type: 'victory', winner: state.winner });
       return;

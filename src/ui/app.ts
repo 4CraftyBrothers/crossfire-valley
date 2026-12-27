@@ -7,6 +7,7 @@ import { setSides } from '../campaign/factions';
 import { STORY } from '../campaign/story';
 import { renderStory } from './storyView';
 import {
+  FREE_MISSIONS,
   buyUnlock,
   devToggleAvailable,
   devUnlocked,
@@ -186,6 +187,8 @@ export class App {
     el('menu-units').addEventListener('click', () => this.openGuide());
     el('units-close').addEventListener('click', () => el('units-menu').classList.add('hidden'));
     el('menu-settings').addEventListener('click', () => this.showSettings());
+    el('unlock-missions').textContent = String(MISSIONS.length - FREE_MISSIONS);
+    el('menu-campaign-sub').textContent = `${BOOKS.length} Books, ${MISSIONS.length} missions`;
     el('menu-version').textContent = `v${APP_VERSION}`;
 
     // Campaign
@@ -268,7 +271,7 @@ export class App {
     });
     el('settings-tutorial').addEventListener('click', () => {
       resetTutorial();
-      el('settings-status').textContent = 'The tutorial will play again on Missions 1–6.';
+      el('settings-status').textContent = 'Mission hints will show again.';
     });
     el('settings-reset-campaign').addEventListener('click', () => {
       if (!confirm('Reset campaign progress? Completed missions will lock again.')) return;
@@ -375,7 +378,7 @@ export class App {
     el('settings-dev-row').hidden = !devToggleAvailable;
     el<HTMLInputElement>('settings-dev-unlock').checked = devUnlocked();
     const owned = isUnlocked();
-    el('settings-unlock-sub').textContent = owned ? 'Unlocked. Thank you!' : 'Acts II–III, every map, and sharing';
+    el('settings-unlock-sub').textContent = owned ? 'Unlocked. Thank you!' : 'Every Book, every map, and sharing';
     el('settings-restore').hidden = owned;
   }
 

@@ -64,6 +64,24 @@ describe('blitz', () => {
     expect(s.units.some((u) => u.owner === 'blue')).toBe(true); // the infantry is still standing
   });
 
+  it('the AI goes for a Foundry it can finish off, even over an easier kill', () => {
+    const s = createGame({
+      ...BLITZ,
+      units: [
+        { type: 'foundry', owner: 'red', x: 0, y: 1 },
+        { type: 'bomber', owner: 'red', x: 5, y: 2 },
+        { type: 'foundry', owner: 'blue', x: 6, y: 3 },
+        { type: 'lightTank', owner: 'blue', x: 4, y: 2 },
+      ],
+    });
+    at(s, 6, 3).hp = 20;
+    at(s, 4, 2).hp = 10;
+    // Its own Foundry may act first; follow the turn until the bomber moves.
+    let state = s;
+    for (let i = 0; i < 4 && !state.winner; i++) state = applyCommand(state, nextAiCommand(state, 'normal')).state;
+    expect(state.winner).toBe('red');
+  });
+
   it('the AI drives its Foundry onto ore, then builds from there', () => {
     let s = createGame(BLITZ);
     let built = false;

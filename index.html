@@ -27,7 +27,7 @@
           <button id="menu-continue" class="btn primary menu-btn" hidden>
             Continue<small id="menu-continue-sub"></small>
           </button>
-          <button id="menu-campaign" class="btn menu-btn">Campaign<small>Book I: The Valley · Book II: Skies and Seas</small></button>
+          <button id="menu-campaign" class="btn menu-btn">Campaign<small id="menu-campaign-sub"></small></button>
           <button id="menu-bootcamp" class="btn menu-btn">Boot Camp<small id="menu-bootcamp-sub">Eight short lessons</small></button>
           <button id="menu-skirmish" class="btn menu-btn">Skirmish<small>vs Computer, local 2P, or play by link</small></button>
           <button id="menu-units" class="btn menu-btn">Unit guide<small>Stats, matchups, and terrain</small></button>
@@ -78,10 +78,10 @@
         <div class="screen-body">
           <p class="unlock-lead">One purchase unlocks everything, including every campaign still to come.</p>
           <ul class="unlock-list">
-            <li>Acts II and III: twelve more missions and the end of the war</li>
+            <li>The rest of Book I, plus Books II and III: <span id="unlock-missions"></span> more missions</li>
             <li>Every skirmish map, against the computer or by link</li>
             <li>Map editor: play your maps against the computer and share them</li>
-            <li>Future Books, free when they arrive</li>
+            <li>Every Book still to come</li>
           </ul>
           <p class="campaign-sub">Always free: Act I, Boot Camp, Crossfire Valley skirmish, and local two-player on any map. No ads, ever.</p>
           <button id="unlock-buy" class="btn primary menu-btn" disabled>Checking the store…</button>
@@ -189,7 +189,7 @@
             <span>Developer: treat the full game as owned</span>
             <input type="checkbox" id="settings-dev-unlock" />
           </label>
-          <button id="settings-tutorial" class="btn menu-btn">Replay tutorial<small>Show the guided hints on Missions 1–6 again</small></button>
+          <button id="settings-tutorial" class="btn menu-btn">Replay tutorial<small>Show the guided mission hints again</small></button>
           <button id="settings-reset-campaign" class="btn menu-btn">Reset campaign progress</button>
           <p id="settings-status" class="status-line"></p>
           <p id="settings-version" class="version"></p>
