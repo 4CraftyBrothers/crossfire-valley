@@ -1,3 +1,5 @@
+import type { OrientationPref } from '../native';
+
 /** Small player preferences, kept together under one storage key. */
 export interface Prefs {
   /** Ask before ending a turn while units can still act. */
@@ -10,6 +12,8 @@ export interface Prefs {
   largeText: boolean;
   /** No sliding, shaking, pulsing, or floating numbers. */
   reduceMotion: boolean;
+  /** Screen lock in the phone and tablet apps. */
+  orientation: OrientationPref;
 }
 
 const KEY = 'crossfire-valley-prefs';
@@ -27,6 +31,7 @@ const DEFAULTS: Prefs = {
   teamMarkers: false,
   largeText: false,
   reduceMotion: systemReducedMotion(),
+  orientation: 'auto',
 };
 
 /** Mirrors the display preferences onto <html> classes the stylesheet keys off. */

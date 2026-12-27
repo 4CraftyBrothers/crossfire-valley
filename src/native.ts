@@ -1,5 +1,6 @@
 import { App as CapApp } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
+import { ScreenOrientation } from '@capacitor/screen-orientation';
 import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
 import { StatusBar, Style } from '@capacitor/status-bar';
 
@@ -13,6 +14,22 @@ export async function initNative(): Promise<void> {
     if (Capacitor.getPlatform() === 'android') await StatusBar.setBackgroundColor({ color: '#263140' });
   } catch (err) {
     console.warn('Status bar setup failed:', err);
+  }
+}
+
+export type OrientationPref = 'auto' | 'portrait' | 'landscape';
+
+/**
+ * Locks the screen the way the player asked. Native only: browsers refuse
+ * outside full screen. iPads in split-screen mode ignore the lock.
+ */
+export async function applyOrientation(pref: OrientationPref): Promise<void> {
+  if (!isNative) return;
+  try {
+    if (pref === 'auto') await ScreenOrientation.unlock();
+    else await ScreenOrientation.lock({ orientation: pref });
+  } catch (err) {
+    console.warn('Could not set the screen orientation:', err);
   }
 }
 
