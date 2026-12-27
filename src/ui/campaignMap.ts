@@ -21,7 +21,7 @@ const TOP = 86;
 const STEP = 100;
 const R = 21;
 
-type Glyph = 'tree' | 'hill' | 'peak' | 'wave' | 'palm' | 'crater' | 'crystal';
+type Glyph = 'tree' | 'hill' | 'peak' | 'wave' | 'palm' | 'crater' | 'crystal' | 'tower';
 
 /** Act regions per map theme: ground tint, and the glyph scattered over it. */
 const THEMES: Record<Book['theme'], { fill: string; edge: string; glyph: Glyph }[]> = {
@@ -39,6 +39,11 @@ const THEMES: Record<Book['theme'], { fill: string; edge: string; glyph: Glyph }
     { fill: '#3f3a38', edge: '#544d49', glyph: 'crater' },
     { fill: '#4b3a30', edge: '#63503f', glyph: 'crystal' },
     { fill: '#3a2826', edge: '#5a3a33', glyph: 'crater' },
+  ],
+  compact: [
+    { fill: '#36402f', edge: '#465339', glyph: 'tree' },
+    { fill: '#33324a', edge: '#454463', glyph: 'tower' },
+    { fill: '#3d2c4d', edge: '#543d69', glyph: 'tower' },
   ],
 };
 
@@ -97,6 +102,12 @@ function glyph(kind: Glyph, x: number, y: number, s: number): SVGElement {
       el('path', { d: 'M-14 7 L-5 -7 L5 -7 L14 7 Z', fill: '#2a2423' }),
       el('path', { d: 'M-5 -7 Q0 -3 5 -7 Z', fill: '#ff7a2a' }),
       el('path', { d: 'M-1 -9 Q-4 -14 1 -18', stroke: '#8a817c', 'stroke-width': 2, fill: 'none', opacity: 0.6 }),
+    );
+  } else if (kind === 'tower') {
+    g.append(
+      el('rect', { x: -9, y: -6, width: 7, height: 14, fill: '#4b4766' }),
+      el('rect', { x: -1, y: -14, width: 9, height: 22, fill: '#5c5780' }),
+      el('path', { d: 'M1 -10 h5 M1 -6 h5 M1 -2 h5 M1 2 h5 M-7 -3 h3 M-7 1 h3', stroke: '#e8d48a', 'stroke-width': 1.6 }),
     );
   } else if (kind === 'crystal') {
     g.append(

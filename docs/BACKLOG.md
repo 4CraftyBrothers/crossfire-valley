@@ -46,7 +46,7 @@ Status legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[?]` needs Jame
 
 ## Book IV — The Third Flag
 
-- [ ] C4 Book IV content: 12 + bonus, third faction palette, hard default, all modes; "complete every mission on hard" medal.
+- [x] C4 Book IV, *The Third Flag* (PR #42): 12 missions + bonus in three acts, Red and Blue against the Violet Compact; hard by default, every mode; Iron medal for beating every mission of a Book on Hard.
 
 ## Release
 

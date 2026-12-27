@@ -1311,6 +1311,11 @@ html.reduce-motion .dmg-pop {
   line-height: 1.45;
 }
 
+#campaign-hard.earned {
+  color: var(--gold);
+  font-weight: 700;
+}
+
 /* ----- full-game unlock ------------------------------------------------- */
 
 .unlock-lead {

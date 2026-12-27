@@ -2,6 +2,7 @@ import { BOOK_ONE_ROSTER, BOOK_THREE_UNITS, BUILDABLE_UNITS } from '../engine/da
 import type { UnitType } from '../engine/types';
 import { BOOK_TWO_START } from './book2';
 import { BOOK_THREE_START } from './book3';
+import { BOOK_FOUR_START } from './book4';
 import { DEFAULT_SIDES, type Sides } from './factions';
 import { ACTS, MISSIONS, type Act } from './missions';
 
@@ -22,7 +23,7 @@ export interface Book {
   /** Closing line on the last mission's results card. */
   ending: string;
   /** Scenery theme for the campaign map. */
-  theme: 'valley' | 'coast' | 'ash';
+  theme: 'valley' | 'coast' | 'ash' | 'compact';
   /** Who you and the enemy play as on screen. */
   sides: Sides;
 }
@@ -55,13 +56,24 @@ export const BOOKS: Book[] = [
     numeral: 'III',
     title: 'Ash and Ore',
     start: BOOK_THREE_START,
-    end: MISSIONS.length - 1,
+    end: BOOK_FOUR_START - 1,
     roster: BUILDABLE_UNITS,
     progressKey: 'crossfire-valley-progress-3',
     ending: 'The Forge is cold and the Ashlands are quiet. Blue will remember this, Commander.',
     theme: 'ash',
     // You command Blue this time, and Red is the enemy.
     sides: { red: 'blue', blue: 'red' },
+  },
+  {
+    numeral: 'IV',
+    title: 'The Third Flag',
+    start: BOOK_FOUR_START,
+    end: MISSIONS.length - 1,
+    roster: BUILDABLE_UNITS,
+    progressKey: 'crossfire-valley-progress-4',
+    ending: 'Three flags at one table, and nobody shooting. That was the whole idea, Commander. Thank you.',
+    theme: 'compact',
+    sides: { red: 'red', blue: 'violet' },
   },
 ];
 

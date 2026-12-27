@@ -471,6 +471,32 @@ describe('book three', () => {
   });
 });
 
+describe('book four', () => {
+  it('dresses the enemy as Violet, defaults to Hard, and shows the Hard medal', async () => {
+    const { ctx, page, errors } = await open(TABLET);
+    await page.evaluate(() => {
+      localStorage.setItem('crossfire-valley-dev-unlock', '1');
+      localStorage.setItem('crossfire-valley-progress-4', '10');
+      localStorage.setItem('crossfire-valley-hard', JSON.stringify(Array.from({ length: 13 }, (_, i) => i + 50)));
+    });
+    await page.reload();
+    await page.click('#menu-campaign');
+    await page.click('#campaign-books button[data-book="IV"]');
+    expect(await page.locator('#campaign-hard.earned').textContent()).toContain('Iron medal');
+    if (process.env.E2E_SHOTS) await page.screenshot({ path: `${process.env.E2E_SHOTS}/book4-map.png` });
+    await page.click('#campaign-map .map-node[data-state="next"]');
+    await expect.poll(() => page.locator('#briefing-title').textContent()).toContain('The Exchange');
+    expect(await page.locator('#briefing-difficulty .active').textContent()).toBe('Hard');
+    await page.click('#briefing-start');
+    await page.waitForSelector('#screen-game.active');
+    await page.waitForTimeout(1800);
+    expect(await page.locator('#funds-blue').textContent()).toContain('Violet $');
+    if (process.env.E2E_SHOTS) await page.screenshot({ path: `${process.env.E2E_SHOTS}/book4-game.png` });
+    expect(errors).toEqual([]);
+    await ctx.close();
+  });
+});
+
 describe('end turn confirmation', () => {
   it('asks before ending a turn with units left, and can jump to one instead', async () => {
     const { ctx, page, errors } = await open(PHONE);

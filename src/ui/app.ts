@@ -545,6 +545,12 @@ export class App {
     el('campaign-progress').textContent = `Book ${book.numeral}: ${book.title} · ${
       progress >= count ? 'complete' : `${progress} of ${count} missions complete`
     }`;
+    // The Hard medal: every mission of this Book beaten on Hard.
+    const hardCount = indices.filter((i) => hard.has(i)).length;
+    const medal = el('campaign-hard');
+    medal.hidden = hardCount === 0;
+    medal.classList.toggle('earned', hardCount === count);
+    medal.textContent = hardCount === count ? `★ Iron medal: all of Book ${book.numeral} on Hard` : `Beaten on Hard: ${hardCount} of ${count}`;
     el('campaign-detail').hidden = true;
     list.hidden = this.campaignView !== 'list';
     this.show('campaign');
