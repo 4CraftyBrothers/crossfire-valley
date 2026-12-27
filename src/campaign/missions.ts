@@ -11,6 +11,7 @@ import {
 } from './tutorial';
 import { BOOK_TWO_ACTS, BOOK_TWO_MISSIONS } from './book2';
 import { BOOK_THREE_ACTS, BOOK_THREE_MISSIONS } from './book3';
+import { BOOK_FOUR_ACTS, BOOK_FOUR_MISSIONS } from './book4';
 import { COASTLINE, CROSSFIRE_VALLEY, CROSSROADS, FORTRESS_HILL, TWIN_RIVERS } from '../maps';
 
 export interface Act {
@@ -1087,6 +1088,11 @@ const BOOK_ONE_MISSIONS: Mission[] = [
 ];
 
 /** Every campaign mission in order, Book after Book. See books.ts. */
-export const MISSIONS: Mission[] = [...BOOK_ONE_MISSIONS, ...BOOK_TWO_MISSIONS, ...BOOK_THREE_MISSIONS];
+export const MISSIONS: Mission[] = [
+  ...BOOK_ONE_MISSIONS,
+  ...BOOK_TWO_MISSIONS,
+  ...BOOK_THREE_MISSIONS,
+  ...BOOK_FOUR_MISSIONS,
+];
 
-export const ACTS: Act[] = [...BOOK_ONE_ACTS, ...BOOK_TWO_ACTS, ...BOOK_THREE_ACTS];
+export const ACTS: Act[] = [...BOOK_ONE_ACTS, ...BOOK_TWO_ACTS, ...BOOK_THREE_ACTS, ...BOOK_FOUR_ACTS];

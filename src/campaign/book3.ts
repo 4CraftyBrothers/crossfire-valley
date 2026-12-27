@@ -23,8 +23,8 @@ export const BOOK_THREE_ACTS: Act[] = [
 ];
 
 type Placed = [UnitType, number, number];
-const units = (owner: PlayerId, ...list: Placed[]): MapDef['units'] => list.map(([type, x, y]) => ({ type, owner, x, y }));
-const owns = (owner: PlayerId, ...list: [number, number][]): MapDef['properties'] => list.map(([x, y]) => ({ x, y, owner }));
+export const units = (owner: PlayerId, ...list: Placed[]): MapDef['units'] => list.map(([type, x, y]) => ({ type, owner, x, y }));
+export const owns = (owner: PlayerId, ...list: [number, number][]): MapDef['properties'] => list.map(([x, y]) => ({ x, y, owner }));
 
 function crossingTutorial(): TutorialStep[] {
   return [

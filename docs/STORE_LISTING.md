@@ -20,19 +20,19 @@ etc.) — that's a trademark problem and a rejection risk.
 
 ## Short description (Play, ≤ 80 chars)
 
-> Turn-based tank tactics. 24-mission campaign, fog of war, no ads, no account.
+> Turn-based tank tactics. 63 missions in four campaigns. No ads, no account.
 
 ## Full description
 
-> Command the Red army across a twenty-four-mission campaign in three acts of turn-based tactics.
+> Command armies on land, at sea and in the air across 63 missions in four campaigns of turn-based tactics.
 > Every unit has a job: infantry capture cities, bazookas stop tanks, recon
 > scouts ahead, artillery pounds from range, helicopters cross anything, and
 > anti-air brings them down. Terrain matters — dig into forests, hold the
 > mountain pass, control the bridge.
 >
-> • 24-mission campaign with a story, defensive stands, land grabs, and a
->   fog-of-war finale. Act I is free.
-> • Boot Camp: seven quick lessons that teach everything in ten minutes
+> • Four campaigns, 63 missions, one story: tanks, then navies and
+>   stealth, then factories that walk. Act I of the first is free.
+> • Boot Camp: eight quick lessons that teach everything in ten minutes
 > • Three AI difficulties for skirmishes on the included map or your own
 > • Earn up to three stars per mission
 > • Built-in map editor — build a map and share it as a link

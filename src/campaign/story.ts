@@ -8,6 +8,8 @@ export const SPEAKERS = {
   grey: { name: 'Maj. Tamsin Grey', role: 'Blue field commander', side: 'blue', initials: 'TG' },
   maren: { name: 'Dr. Ilse Maren', role: 'Blue engineer, builder of the Foundries', side: 'blue', initials: 'IM' },
   draeg: { name: 'Mar. Corvin Draeg', role: 'Red renegade', side: 'red', initials: 'CD' },
+  sarn: { name: 'Dir. Odile Sarn', role: 'Head of the Violet Compact', side: 'violet', initials: 'OS' },
+  vale: { name: 'Capt. Jory Vale', role: 'Compact field captain', side: 'violet', initials: 'JV' },
   kade: { name: 'Cdre. Idris Kade', role: 'Blue coastal fleet', side: 'blue', initials: 'IK' },
 } as const satisfies Record<string, { name: string; role: string; side: Faction; initials: string }>;
 
@@ -563,6 +565,144 @@ export const STORY: MissionStory[] = [
     ],
     after: [
       l('maren', 'Wonderful data. Please never do that near a town.'),
+    ],
+  },
+
+  // ===== Book IV — The Third Flag =====
+  // ----- Act I — Strange Colours -----
+  {
+    before: [
+      l('kerrow', 'Column on the southern border, Commander. Violet flags. I’ve looked it up and there’s no such country.'),
+      l('hallam', 'No country. A company. Stop them first and read their paperwork after.'),
+    ],
+    after: [
+      l('kerrow', 'Their trucks had an invoice in the glovebox. It’s made out to General Orlen.'),
+      l('vale', 'Captain Vale, Violet Compact. Consider that a sample of our services.'),
+    ],
+  },
+  {
+    before: [
+      l('grey', 'Orlen, Kade, Draeg. The same people paid for all three. Our wars had an accountant.'),
+      l('hallam', 'And now they’re buying towns outright. Get there before the cheque clears.'),
+    ],
+    after: [
+      l('kerrow', 'Nine towns still flying their own flag. The mayors send their regards and one cake.'),
+      l('sarn', 'You’re expensive to compete with, Commander. I do respect that.'),
+    ],
+  },
+  {
+    before: [
+      l('kade', 'Parole suits me. Your Colonel asked what I know about the Compact’s depot. I know the way in.'),
+      l('kerrow', 'Two of his old Stealth Tanks, too. We’ve painted over the anchor.'),
+    ],
+    after: [
+      l('kade', 'In and out before the kettle boiled. I taught them badly, I see.'),
+      l('vale', 'Who told you about the depot? Never mind. I can hear him being smug from here.'),
+    ],
+  },
+  {
+    before: [
+      l('grey', 'Their squadron is out and the bridge is wide open. We can’t lose either.'),
+      l('kade', 'Submarine in front. It’s always in front. Frigates, Commander.'),
+    ],
+    after: [
+      l('kerrow', 'Bridge held, harbour held, and the fish are having a very strange week.'),
+      l('sarn', 'Captain Vale, please stop sinking the assets.'),
+    ],
+  },
+  // ----- Act II — The Compact -----
+  {
+    before: [
+      l('hallam', 'They want this junction. They’re coming from every corner of the map to get it.'),
+      l('kerrow', 'Ten days. I’ve counted the coffee. We can do ten days.'),
+    ],
+    after: [
+      l('hallam', 'Ten days. I’ve seen forts fall in two. Get some sleep, Commander.'),
+      l('vale', 'I said it would take a week. I’ll be explaining that to the Director.'),
+    ],
+  },
+  {
+    before: [
+      l('kade', 'Oil, Commander. The Compact floats on it. Take four rigs and watch what happens to their credit.'),
+      l('hallam', 'He’s enjoying this far too much.'),
+    ],
+    after: [
+      l('kade', 'Dry tanks from here to the horizon. I should have changed sides years ago.'),
+      l('sarn', 'There are other seas, Commodore. There were other commodores, too.'),
+    ],
+  },
+  {
+    before: [
+      l('maren', 'Their research district. Half my stolen drawings are in there, and most of their Stealth Tanks.'),
+      l('grey', 'Everybody hiding from everybody. Keep a Jammer alive and shoot second.'),
+    ],
+    after: [
+      l('maren', 'I found my drawings. They’d corrected my spelling.'),
+      l('vale', 'You went through the hedge maze. Nobody goes through the hedge maze.'),
+    ],
+  },
+  {
+    before: [
+      l('maren', 'Two Foundries each, and enough ore to build a city. This one is personal.'),
+      l('kerrow', 'She’s named ours. Please bring back Gertrude and Little Gertrude.'),
+    ],
+    after: [
+      l('maren', 'Both home, not a dent. Well. A few dents. She’s earned them.'),
+      l('sarn', 'That was a third of our heavy industry. I think I’d better take over from here.'),
+    ],
+  },
+  // ----- Act III — The Exchange -----
+  {
+    before: [
+      l('grey', 'Volcanoes, water, one little bridge. The ground hardly matters. Win the sky.'),
+      l('kerrow', 'The fighter pilots have asked me to say they are, and I quote, ready to be admired.'),
+    ],
+    after: [
+      l('kerrow', 'Sky’s ours. The pilots are now impossible to live with.'),
+      l('vale', 'I’ve told the Director we should settle. She told me to update my records.'),
+    ],
+  },
+  {
+    before: [
+      l('hallam', 'Coast road and bay at once. Grey has the ships, I have the road, you have both of us.'),
+      l('grey', 'Red and Blue on one map, all pointing the same way. I never thought I’d see it.'),
+    ],
+    after: [
+      l('hallam', 'Southern yard’s down. Good work. Both of you. All of you. You know what I mean.'),
+      l('grey', 'He practised that.'),
+    ],
+  },
+  {
+    before: [
+      l('kerrow', 'The Exchange. Every bullet we’ve ever dodged was paid for in that building.'),
+      l('sarn', 'It’s only business, Commander. It always was. The wars were going to happen anyway.'),
+      l('hallam', 'Then she won’t mind if we close the office.'),
+    ],
+    after: [
+      l('kerrow', 'We’re in. There’s a ledger here with all our names in it. Mine’s cheap. I’m a bit hurt.'),
+      l('vale', 'Captain Vale, formerly of the Compact. I’d like to talk about that settlement now.'),
+    ],
+  },
+  {
+    before: [
+      l('vale', 'She’s pulled everything back to head office. Two Foundries on the lawn. She really liked that lawn.'),
+      l('grey', 'Red on your left, Blue on your right. Say the word, Commander.'),
+      l('sarn', 'You could have been so well paid.'),
+    ],
+    after: [
+      l('sarn', 'Very well. Close the books. I would have liked one more quarter.'),
+      l('hallam', 'That’s the last flag down. Go home, Commander. I mean it this time.'),
+      l('kerrow', 'Table for six, sir. I’ve already put the coffee on.'),
+    ],
+  },
+  // ----- Bonus -----
+  {
+    before: [
+      l('vale', 'New management. We do logistics now. Mostly. We’d like a friendly match, equal sides, for charity.'),
+      l('kerrow', 'I’ve booked the field, the bay and a brass band.'),
+    ],
+    after: [
+      l('kerrow', 'Good game, everyone. Hands shaken, nothing important on fire. Same time next year?'),
     ],
   },
 ];
