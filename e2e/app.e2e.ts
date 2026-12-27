@@ -127,6 +127,8 @@ describe('menus and settings', () => {
     await page.click('#units-close');
     await page.click('#menu-settings');
     await expect.poll(() => page.locator('#screen-settings.active').count()).toBe(1);
+    // The rotation lock only works in the apps, so a browser never offers it.
+    expect(await page.locator('#settings-orientation-field').isHidden()).toBe(true);
     expect(errors).toEqual([]);
     await ctx.close();
   });

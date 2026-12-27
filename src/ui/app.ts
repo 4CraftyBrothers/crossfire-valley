@@ -25,7 +25,7 @@ import { setRenderOptions } from './renderer';
 import { decodeMapDef, decodeMatch } from '../engine/serialize';
 import type { MapDef } from '../engine/types';
 import { CROSSFIRE_VALLEY, SKIRMISH_MAPS } from '../maps';
-import { exitApp, initNative, onBackButton } from '../native';
+import { applyOrientation, exitApp, initNative, isNative, onBackButton, type OrientationPref } from '../native';
 import { GameController, type GameDom } from './controller';
 import { MapEditor } from './editor';
 import { renderUnitGuide } from './guide';
@@ -251,6 +251,14 @@ export class App {
       const on = (e.target as HTMLInputElement).checked;
       if (on === sfx.muted) sfx.toggleMuted();
     });
+    for (const b of el('settings-orientation').querySelectorAll<HTMLButtonElement>('button')) {
+      b.addEventListener('click', () => {
+        const pref = b.dataset.orientation as OrientationPref;
+        setPref('orientation', pref);
+        void applyOrientation(pref);
+        this.reflectOrientation();
+      });
+    }
     el<HTMLInputElement>('settings-markers').addEventListener('change', (e) => {
       setPref('teamMarkers', (e.target as HTMLInputElement).checked);
       setRenderOptions({ teamMarkers: getPrefs().teamMarkers });
@@ -320,6 +328,7 @@ export class App {
   async boot(): Promise<void> {
     void refreshUnlock();
     applyDisplayPrefs();
+    if (getPrefs().orientation !== 'auto') void applyOrientation(getPrefs().orientation);
     setRenderOptions({ teamMarkers: getPrefs().teamMarkers });
     const matchLink = location.hash.match(/^#m=([A-Za-z0-9_-]+)$/);
     const mapLink = location.hash.match(/^#map=([A-Za-z0-9_-]+)$/);
@@ -372,6 +381,13 @@ export class App {
         ? 'Complete ★'
         : `${lessons} of ${LESSONS.length} lessons done`;
     this.show('menu');
+  }
+
+  private reflectOrientation(): void {
+    el('settings-orientation-field').hidden = !isNative; // a browser tab can't be locked
+    for (const b of el('settings-orientation').querySelectorAll<HTMLButtonElement>('button')) {
+      b.classList.toggle('active', b.dataset.orientation === getPrefs().orientation);
+    }
   }
 
   private reflectUnlockSetting(): void {
@@ -681,6 +697,7 @@ export class App {
     el<HTMLInputElement>('settings-large-text').checked = getPrefs().largeText;
     el<HTMLInputElement>('settings-reduce-motion').checked = getPrefs().reduceMotion;
     this.reflectUnlockSetting();
+    this.reflectOrientation();
     el('settings-status').textContent = '';
     el('settings-version').textContent = `Crossfire Valley v${APP_VERSION}`;
     this.show('settings');
