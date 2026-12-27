@@ -3,7 +3,8 @@ import { nextAiCommand } from '../ai/ai';
 import { applyCommand } from '../engine/game';
 import { createGame, tileAt } from '../engine/state';
 import type { GameState, PlayerId } from '../engine/types';
-import { MISSIONS } from './missions';
+import { BOOKS, bookOf } from './books';
+import { MISSIONS, objectiveText } from './missions';
 
 function hqOwners(state: GameState): PlayerId[] {
   const owners: PlayerId[] = [];
@@ -55,5 +56,28 @@ describe('campaign missions', () => {
       }
       expect(steps, mission.name).toBeLessThan(4000);
     }
+  });
+});
+
+describe('books', () => {
+  it('cover every mission exactly once, in order, each with its own progress', () => {
+    let next = 0;
+    for (const b of BOOKS) {
+      expect(b.start, b.title).toBe(next);
+      expect(b.end, b.title).toBeGreaterThan(b.start);
+      next = b.end + 1;
+    }
+    expect(next).toBe(MISSIONS.length);
+    expect(new Set(BOOKS.map((b) => b.progressKey)).size).toBe(BOOKS.length);
+  });
+
+  it('the objective line says when a Foundry decides the battle', () => {
+    for (const m of MISSIONS) {
+      const mine = m.map.units.some((u) => u.type === 'foundry' && u.owner === 'red');
+      expect(/lose (your|all your) Foundr/.test(objectiveText(m)), m.name).toBe(mine);
+    }
+    const forge = MISSIONS.find((m) => m.name === 'The Forge')!;
+    expect(objectiveText(forge)).toContain('all 2 of their Foundries');
+    expect(bookOf(MISSIONS.indexOf(forge)).sides.red).toBe('blue');
   });
 });

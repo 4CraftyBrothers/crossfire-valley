@@ -1,5 +1,5 @@
 import { attackableTargets, computeDamage, isIndirect } from '../engine/combat';
-import { BUILD_SITES, CAPTURE_POINTS, DAMAGE, TERRAIN_DATA, UNIT_DATA, modsOf } from '../engine/data';
+import { BUILD_SITES, CAPTURE_POINTS, DAMAGE, TERRAIN_DATA, UNIT_DATA, modsOf, worthOf } from '../engine/data';
 import { canCaptureAt, constructorCanBuild, dropTiles, nextUpgrade } from '../engine/game';
 import { boardableTransports, canCarry, manhattan, reachableTiles } from '../engine/movement';
 import { inBounds, tileAt, unitAt, visualHp } from '../engine/state';
@@ -94,7 +94,7 @@ function bestUnitCommand(state: GameState, ready: Unit[], difficulty: AiDifficul
         let score = attackScore(state, unit, target, x, y, stars);
         // Hard mode focus-fires: finishing wounded units beats spreading damage.
         if (difficulty === 'hard' && target.hp <= 50) {
-          score += 0.2 * UNIT_DATA[target.type].cost;
+          score += 0.2 * worthOf(target.type);
         }
         // Firing from an exposed tile still leaves the unit there afterwards;
         // a kill removes that target from next turn's threats.
@@ -221,7 +221,7 @@ function landingField(state: GameState, transport: Unit, passenger: Unit, passen
 const THREAT_WEIGHT: Record<AiDifficulty, number> = { easy: 0, normal: 0.06, hard: 0.1 };
 
 function armyValue(units: Unit[]): number {
-  return units.reduce((sum, u) => sum + (UNIT_DATA[u.type].cost * u.hp) / 100, 0);
+  return units.reduce((sum, u) => sum + (worthOf(u.type) * u.hp) / 100, 0);
 }
 
 /**
@@ -248,7 +248,7 @@ function threatWeight(state: GameState, ai: PlayerId, enemies: Unit[], difficult
 /** Expected damage, in funds, the enemy could deal to `unit` at (x, y) next turn. */
 function threatAt(state: GameState, unit: Unit, x: number, y: number, enemies: Unit[], ignoreId?: number): number {
   const probe: Unit = { ...unit, x, y };
-  const cost = UNIT_DATA[unit.type].cost;
+  const cost = worthOf(unit.type);
   let total = 0;
   for (const e of enemies) {
     if (e.id === ignoreId) continue;
@@ -312,7 +312,7 @@ function attackScore(
 ): number {
   const dmg = computeDamage(state, unit, target);
   const kill = dmg >= target.hp;
-  const targetCost = UNIT_DATA[target.type].cost;
+  const targetCost = worthOf(target.type);
 
   let counter = 0;
   if (!kill && !isIndirect(unit) && !isIndirect(target) && manhattan(x, y, target.x, target.y) === 1) {
@@ -321,9 +321,14 @@ function attackScore(
 
   let score =
     (dmg / 100) * targetCost -
-    0.75 * (counter / 100) * UNIT_DATA[unit.type].cost +
+    0.75 * (counter / 100) * worthOf(unit.type) +
     destStars * 15;
   if (kill) score += 400 + 0.3 * targetCost;
+  // Destroying the other side's last linchpin wins on the spot.
+  if (kill && modsOf(target.type).linchpin && state.linchpin?.includes(target.owner)) {
+    const others = state.units.some((u) => u.id !== target.id && u.owner === target.owner && modsOf(u.type).linchpin);
+    if (!others) return 1_000_000;
+  }
 
   // Interrupt enemy captures, urgently if it's our HQ.
   for (const tile of state.tiles) {

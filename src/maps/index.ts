@@ -205,7 +205,7 @@ export const CROSSROADS: MapDef = {
  * Builds a left-right mirrored map from its left half: Blue gets the
  * mirror image of Red's buildings and units.
  */
-function mirrored(
+export function mirrored(
   name: string,
   left: string[],
   redProps: { x: number; y: number }[],
@@ -271,6 +271,43 @@ export const PEARL_BAY: MapDef = mirrored(
   5000,
 );
 
+/**
+ * Ash Basin — a Blitz map: no factories, one Foundry each. Ore beside each
+ * start keeps you alive; the pair in the middle wins the war.
+ */
+export const ASH_BASIN: MapDef = mirrored(
+  'Ash Basin',
+  ['H..f..m.', '.r....y.', '.o.c..ya', '.rr..g..', 'f.rrrrrr', '.c...g.o', '.o.f..ya', '.r..c.y.', '...m..f.'],
+  [{ x: 0, y: 0 }],
+  [
+    { type: 'foundry', owner: 'red', x: 1, y: 1 },
+    { type: 'infantry', owner: 'red', x: 1, y: 0 },
+    { type: 'infantry', owner: 'red', x: 0, y: 1 },
+    { type: 'lightTank', owner: 'red', x: 2, y: 1 },
+  ],
+  6000,
+);
+
+/**
+ * Slag Fields — a mixed map: a factory and a Foundry each, ridges across the
+ * middle, and refineries in the south.
+ */
+export const SLAG_FIELDS: MapDef = mirrored(
+  'Slag Fields',
+  ['H.F...f.', '.rr..m..', '.o.r.g.c', 'c..rr.a.', '.f..rrrr', '..c..a.o', '.o..g.f.', '.r.m...y', 'c..R..y.', '..f..c..'],
+  [
+    { x: 0, y: 0 },
+    { x: 2, y: 0 },
+  ],
+  [
+    { type: 'foundry', owner: 'red', x: 1, y: 1 },
+    { type: 'infantry', owner: 'red', x: 0, y: 1 },
+    { type: 'infantry', owner: 'red', x: 3, y: 0 },
+    { type: 'lightTank', owner: 'red', x: 2, y: 1 },
+  ],
+  6000,
+);
+
 export const SKIRMISH_MAPS: MapDef[] = [
   CROSSFIRE_VALLEY,
   TWIN_RIVERS,
@@ -279,4 +316,6 @@ export const SKIRMISH_MAPS: MapDef[] = [
   CROSSROADS,
   SAPPHIRE_SOUND,
   PEARL_BAY,
+  ASH_BASIN,
+  SLAG_FIELDS,
 ];

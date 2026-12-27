@@ -66,7 +66,7 @@ the tank icon on the dark green background with the name set large.
 | Type | Non-consumable (Apple) / one-time in-app product (Play) |
 | Price | $1.99 |
 | Name | Full game |
-| Description | Acts II and III, every skirmish map, map sharing, and future campaigns. |
+| Description | The rest of Book I, every other Book, every skirmish map, and map sharing. |
 | RevenueCat entitlement | `full_game` |
 
 Setup steps are in `docs/MONETIZATION.md`. Once the store is live,

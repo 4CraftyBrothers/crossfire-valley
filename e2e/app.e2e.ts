@@ -429,6 +429,48 @@ describe('local two-player', () => {
   });
 });
 
+describe('book three', () => {
+  it('puts you in command of Blue, and a Foundry can build beside itself', async () => {
+    const { ctx, page, errors } = await open(TABLET);
+    await page.evaluate(() => {
+      localStorage.setItem('crossfire-valley-dev-unlock', '1');
+      localStorage.setItem('crossfire-valley-progress-3', '6');
+    });
+    await page.reload();
+    await page.click('#menu-campaign');
+    await page.click('#campaign-books button[data-book="III"]');
+    if (process.env.E2E_SHOTS) await page.screenshot({ path: `${process.env.E2E_SHOTS}/book3-map.png` });
+    await page.click('#campaign-map .map-node[data-state="next"]');
+    await expect.poll(() => page.locator('#briefing-title').textContent()).toContain('The Walking Factory');
+    if (process.env.E2E_SHOTS) await page.screenshot({ path: `${process.env.E2E_SHOTS}/book3-brief.png` });
+    await page.click('#briefing-start');
+    await page.waitForSelector('#screen-game.active');
+    await page.waitForTimeout(1800);
+    expect(await page.locator('#turn-chip').textContent()).toBe("Blue's turn");
+    expect(await page.locator('#turn-chip.blue').count()).toBe(1);
+    expect(await page.locator('#funds-red').textContent()).toContain('Blue $');
+    if (process.env.E2E_SHOTS) await page.screenshot({ path: `${process.env.E2E_SHOTS}/book3-game.png` });
+
+    await tile(page, 1, 2); // empty ground beside the Foundry
+    await expect.poll(() => page.locator('#build-menu').isVisible()).toBe(true);
+    await page.locator('#build-options button', { hasText: 'Infantry' }).first().click();
+    await page.waitForTimeout(300);
+    const s = await state(page);
+    expect(s.units.find((u) => u.x === 1 && u.y === 2)).toMatchObject({ type: 'infantry', owner: 'red' });
+    expect(s.units.find((u) => u.type === 'foundry' && u.owner === 'red')!.acted).toBe(true);
+
+    // Leaving the campaign goes back to Red and Blue as usual.
+    await page.click('#menu-btn');
+    await page.click('#pause-quit');
+    await page.click('#menu-skirmish');
+    await page.click('#skirmish-start');
+    await page.waitForSelector('#screen-game.active');
+    expect(await page.locator('#turn-chip').textContent()).toBe("Red's turn");
+    expect(errors).toEqual([]);
+    await ctx.close();
+  });
+});
+
 describe('end turn confirmation', () => {
   it('asks before ending a turn with units left, and can jump to one instead', async () => {
     const { ctx, page, errors } = await open(PHONE);

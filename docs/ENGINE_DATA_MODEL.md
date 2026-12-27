@@ -219,6 +219,13 @@ plus one rule in the file named above.
 - AI: after building, normal/hard spend spare funds (keeping a reserve)
   on refinery upgrades before day 25.
 
+## Units with no price
+
+`UnitData.worth` is a battle value for units that can't be bought (Foundry,
+Turret, Barricade). The AI scores attacks and danger with `worthOf`; with a
+price of 0 and no `worth` it would never shoot them or protect its own.
+`mods.inert` marks scenery: a side with only inert units left is routed.
+
 ## E7 — Blitz mode (implemented)
 
 - `foundry`: move 3 treads, range 1, very tough, `unbuildable`, with

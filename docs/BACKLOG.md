@@ -42,7 +42,7 @@ Status legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[?]` needs Jame
 
 - [x] E7 Blitz mode (PR #38): Foundry (builds beside itself, mines $1500/turn on ore `o`, linchpin: losing all of them loses), ore deposits, AI mines then builds and guards its Foundry ×3. Blitz maps come with C3.
 - [x] E8 Specialists (PR #39): Strider, Rail Tank, Magpie, Jammer, Barricade; ash (hazard), ridge (high ground), canyon (no indirect fire). Original list: Strider (Stun, mountains), Rail Tank (Piercing), Magpie (Scavenge), Barricade, Turret; volcanoes (Hazard), high ground, canyons.
-- [ ] C3 Book III content: 12 + bonus, playing the opposing faction; Blitz skirmish maps.
+- [x] C3 Book III, *Ash and Ore* (PR #41): 12 missions + bonus in three acts, commanding Blue against the renegade Marshal Draeg; Blitz skirmish maps Ash Basin and Slag Fields.
 
 ## Book IV — The Third Flag
 

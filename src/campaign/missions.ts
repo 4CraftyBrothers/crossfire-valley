@@ -10,6 +10,7 @@ import {
   type TutorialStep,
 } from './tutorial';
 import { BOOK_TWO_ACTS, BOOK_TWO_MISSIONS } from './book2';
+import { BOOK_THREE_ACTS, BOOK_THREE_MISSIONS } from './book3';
 import { COASTLINE, CROSSFIRE_VALLEY, CROSSROADS, FORTRESS_HILL, TWIN_RIVERS } from '../maps';
 
 export interface Act {
@@ -46,9 +47,13 @@ export interface Mission {
 
 export function objectiveText(mission: Mission): string {
   const o = mission.objective;
-  if (o?.kind === 'survive') return `Hold your HQ until day ${o.day}.`;
-  if (o?.kind === 'capture') return `Hold ${o.count} buildings (cities, factories and HQs).`;
-  return 'Capture the enemy HQ or destroy every enemy unit.';
+  const foundries = (owner: 'red' | 'blue') => mission.map.units.filter((u) => u.type === 'foundry' && u.owner === owner).length;
+  const [mine, theirs] = [foundries('red'), foundries('blue')];
+  const guard = mine === 0 ? '' : mine === 1 ? ' Don’t lose your Foundry.' : ' Don’t lose all your Foundries.';
+  if (o?.kind === 'survive') return `Hold your HQ until day ${o.day}.${guard}`;
+  if (o?.kind === 'capture') return `Hold ${o.count} buildings (cities, factories and HQs).${guard}`;
+  if (theirs > 0) return `Capture the enemy HQ, or destroy ${theirs === 1 ? 'their Foundry' : `all ${theirs} of their Foundries`}.${guard}`;
+  return `Capture the enemy HQ or destroy every enemy unit.${guard}`;
 }
 
 /** 1-3 stars for a won mission. */
@@ -60,7 +65,7 @@ export function missionStars(mission: Mission, state: GameState): number {
   return state.day <= mission.par ? 3 : state.day <= mission.par + 3 ? 2 : 1;
 }
 
-/** You always command Red; the computer commands Blue. */
+/** The player is always the engine's 'red' side; Books choose how it looks. */
 const BOOK_ONE_MISSIONS: Mission[] = [
   {
     name: 'First Steps',
@@ -1081,7 +1086,7 @@ const BOOK_ONE_MISSIONS: Mission[] = [
   },
 ];
 
-/** Every campaign mission in order: Book I, then Book II. See books.ts. */
-export const MISSIONS: Mission[] = [...BOOK_ONE_MISSIONS, ...BOOK_TWO_MISSIONS];
+/** Every campaign mission in order, Book after Book. See books.ts. */
+export const MISSIONS: Mission[] = [...BOOK_ONE_MISSIONS, ...BOOK_TWO_MISSIONS, ...BOOK_THREE_MISSIONS];
 
-export const ACTS: Act[] = [...BOOK_ONE_ACTS, ...BOOK_TWO_ACTS];
+export const ACTS: Act[] = [...BOOK_ONE_ACTS, ...BOOK_TWO_ACTS, ...BOOK_THREE_ACTS];

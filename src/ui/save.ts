@@ -1,4 +1,5 @@
 import type { AiDifficulty } from '../ai/ai';
+import { BOOKS } from '../campaign/books';
 import { UNIT_DATA } from '../engine/data';
 import type { GameState, MapDef } from '../engine/types';
 
@@ -71,7 +72,7 @@ export function campaignProgress(): number {
 
 export function resetCampaignProgress(): void {
   localStorage.removeItem(PROGRESS_KEY);
-  localStorage.removeItem('crossfire-valley-progress-2');
+  for (const book of BOOKS) localStorage.removeItem(book.progressKey);
   localStorage.removeItem(MEDALS_KEY);
   localStorage.removeItem(HARD_KEY);
 }

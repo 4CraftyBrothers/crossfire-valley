@@ -6,6 +6,8 @@ export const SPEAKERS = {
   hallam: { name: 'Col. Rook Hallam', role: 'Red command', side: 'red', initials: 'RH' },
   orlen: { name: 'Gen. Vass Orlen', role: 'Blue high command', side: 'blue', initials: 'VO' },
   grey: { name: 'Maj. Tamsin Grey', role: 'Blue field commander', side: 'blue', initials: 'TG' },
+  maren: { name: 'Dr. Ilse Maren', role: 'Blue engineer, builder of the Foundries', side: 'blue', initials: 'IM' },
+  draeg: { name: 'Mar. Corvin Draeg', role: 'Red renegade', side: 'red', initials: 'CD' },
   kade: { name: 'Cdre. Idris Kade', role: 'Blue coastal fleet', side: 'blue', initials: 'IK' },
 } as const satisfies Record<string, { name: string; role: string; side: Faction; initials: string }>;
 
@@ -423,5 +425,144 @@ export const STORY: MissionStory[] = [
       l('hallam', 'Enjoy it. Try not to sink anything expensive.'),
     ],
     after: [l('kerrow', 'That was the most fun I’ve had with a budget.')],
+  },
+
+  // ===== Book III — Ash and Ore =====
+  // ----- Act I — The Ashlands -----
+  {
+    before: [
+      l('grey', 'New uniform, Commander. It’s blue. You’ll get used to it.'),
+      l('grey', 'Marshal Draeg of Red refused the peace. He holds the Ashlands, and it’s our border he’s sitting on.'),
+      l('kerrow', 'Colonel Hallam sent me along. He says Draeg is Red’s mistake, so Red should help fix it.'),
+    ],
+    after: [
+      l('kerrow', 'Outpost taken. The Striders didn’t even slow down for the mountain.'),
+      l('draeg', 'So Blue sends a hired hand from the other side. Good. I was bored.'),
+    ],
+  },
+  {
+    before: [
+      l('grey', 'Draeg’s people like a wall. This one has a column parked nose to tail behind it.'),
+      l('kerrow', 'That’s very tidy of them. The Rail Tank crews are grinning.'),
+    ],
+    after: [
+      l('kerrow', 'One shell, two holes. I’ve asked them to stop keeping score.'),
+      l('draeg', 'Spread the column out next time. Do I have to say it?'),
+    ],
+  },
+  {
+    before: [
+      l('kerrow', 'Red salvage company on the flats, picking over wrecks from the last war.'),
+      l('grey', 'We have two Magpies. Let the guns do the hard part and let them do the rest.'),
+    ],
+    after: [
+      l('kerrow', 'Field’s clear. One of the Magpies brought back a hubcap.'),
+      l('maren', 'That hubcap is off a tracked works! Commander, Draeg is building Foundries. My Foundries.'),
+    ],
+  },
+  {
+    before: [
+      l('maren', 'Dr. Maren, engineering. I designed the thing Draeg has stolen. I’d like it back.'),
+      l('grey', 'First we need a base. The old kilns still run, and there’s a factory you can use.'),
+    ],
+    after: [
+      l('maren', 'The kilns will do nicely. Give me a month and I’ll give you something with tracks.'),
+      l('draeg', 'Keep the kilns. I have a mountain of ore and all the time in the world.'),
+    ],
+  },
+  // ----- Act II — Walking Factories -----
+  {
+    before: [
+      l('grey', 'Draeg has come down off the ridge with a proper army. So have we.'),
+      l('kerrow', 'Two factories each and nowhere to hide. Refineries first, Commander?'),
+    ],
+    after: [
+      l('grey', 'The ridge is ours. That was as fair a fight as he’ll ever offer us.'),
+      l('draeg', 'Fair is for people who can’t afford better.'),
+    ],
+  },
+  {
+    before: [
+      l('kerrow', 'Kade’s old Stealth Tanks. Draeg bought the lot. Three of them, out in that fog.'),
+      l('maren', 'Take the Jammer. It can’t shoot, but nothing stays hidden near it.'),
+    ],
+    after: [
+      l('kerrow', 'Three ghosts, no surprises. I could get used to that.'),
+      l('maren', 'The relay had his orders in it. I know where the ore is going.'),
+    ],
+  },
+  {
+    before: [
+      l('maren', 'Here she is, Commander. A factory you can drive. Please don’t scratch her.'),
+      l('grey', 'Draeg has one out here as well. Lose ours and we go home. Same for him.'),
+    ],
+    after: [
+      l('maren', 'You brought her back! And his is scrap. I have mixed feelings about that.'),
+      l('draeg', 'One Foundry. I have a yard full of them.'),
+    ],
+  },
+  {
+    before: [
+      l('kerrow', 'Road’s closed behind us. And in front of us. Draeg’s got both ends.'),
+      l('maren', 'She’s sitting on ore, at least. She can build while you hold.'),
+      l('grey', 'I’m coming with everything I have. Give me until day 9.'),
+    ],
+    after: [
+      l('grey', 'You held. I’ve never been so glad to see a traffic jam.'),
+      l('draeg', 'She drove through the night for you. Interesting.'),
+    ],
+  },
+  {
+    before: [
+      l('maren', 'Seven deposits, and Draeg sent two Foundries to dig them out.'),
+      l('kerrow', 'Two against one. We’ve had worse. When have we had worse?'),
+    ],
+    after: [
+      l('maren', 'Both of them, gone. That’s the last of his field works.'),
+      l('draeg', 'Then come to the Forge and see where they’re born.'),
+    ],
+  },
+  // ----- Act III — The Forge -----
+  {
+    before: [
+      l('grey', 'Draeg’s wall. Concrete, guns, and mountains at each end.'),
+      l('kerrow', 'Striders don’t care about mountains. Magpies don’t care about walls.'),
+    ],
+    after: [
+      l('kerrow', 'Wall’s down. Well, it has a door in it now. Several doors.'),
+      l('draeg', 'Walls only buy time. I’ve had enough of it.'),
+    ],
+  },
+  {
+    before: [
+      l('maren', 'Volcanoes, all along the line. Nothing flies over that and lives.'),
+      l('grey', 'Two gaps, then. He’ll be watching both, and we won’t see him doing it.'),
+    ],
+    after: [
+      l('kerrow', 'Through, and only slightly on fire.'),
+      l('draeg', 'You’re close enough to hear it now. That’s the Forge.'),
+    ],
+  },
+  {
+    before: [
+      l('grey', 'This is where it ends. His headquarters is up the road, his Foundries are in the corner.'),
+      l('maren', 'Break either and he’s finished. I’d rather you broke the Foundries. Closure.'),
+      l('draeg', 'I built more in a year than Red and Blue did in ten. Come and take it.'),
+    ],
+    after: [
+      l('draeg', 'Put the fires out, then. It was good work. All of it.'),
+      l('grey', 'Red wants him back for trial. Hallam says he’ll come and sign for him personally.'),
+      l('kerrow', 'Two armies on the same side of a table. I’ll make the coffee.'),
+    ],
+  },
+  // ----- Bonus -----
+  {
+    before: [
+      l('maren', 'A disused quarry, unlimited funds and no safety inspector. Purely for research, you understand.'),
+      l('grey', 'I didn’t see any of this. Have fun, Commander.'),
+    ],
+    after: [
+      l('maren', 'Wonderful data. Please never do that near a town.'),
+    ],
   },
 ];

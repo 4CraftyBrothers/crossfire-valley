@@ -4,7 +4,7 @@ Decided (see MASTER_PLAN §5): one non-consumable purchase, no ads.
 
 | Free forever | Full game ($1.99, once) |
 |---|---|
-| Act I (missions 1–12) | Acts II and III (missions 13–24) and every future Book |
+| Book I, Act I (missions 1–12) | The rest of Book I, Books II and III, and every future Book |
 | Boot Camp | Every skirmish map vs the computer or by link |
 | Crossfire Valley skirmish, any opponent | Map editor: play vs the computer and share links |
 | Local two-player on any map | |
