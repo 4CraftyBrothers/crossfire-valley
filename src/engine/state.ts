@@ -149,7 +149,7 @@ export function createGame(map: MapDef, options: GameOptions = {}): GameState {
     });
   }
 
-  // Whoever starts with a linchpin (a Warmachine) loses when every one is gone.
+  // Whoever starts with a linchpin (a Foundry) loses when every one is gone.
   const linchpin = (['red', 'blue'] as PlayerId[]).filter((p) =>
     state.units.some((u) => u.owner === p && UNIT_DATA[u.type].mods?.linchpin),
   );

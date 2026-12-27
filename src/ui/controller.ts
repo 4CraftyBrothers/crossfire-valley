@@ -2,6 +2,7 @@ import { nextAiCommand, type AiDifficulty } from '../ai/ai';
 import { MISSIONS, missionStars } from '../campaign/missions';
 import { LESSONS, markLessonDone } from '../campaign/bootcamp';
 import { bookOf, missionLabel } from '../campaign/books';
+import { factionName, factionOf, setSides } from '../campaign/factions';
 import { STORY } from '../campaign/story';
 import { isTutorialDone, markTutorialDone, Tutorial } from '../campaign/tutorial';
 import { attackableTargets, forecastAttack } from '../engine/combat';
@@ -248,7 +249,7 @@ export class GameController {
         : lesson
           ? `Lesson ${(config as { lesson: number }).lesson + 1} — ${lesson.name}`
           : `Day ${this.state.day} — ${map.name}`;
-    this.showBanner(`${this.state.current} turn`, sub, this.state.current, true);
+    this.showBanner(`${factionName(this.state.current)} turn`, sub, this.state.current, true);
     this.refresh();
     this.maybeStartAi();
     this.autosave();
@@ -260,7 +261,7 @@ export class GameController {
     this.state = structuredClone(save.state);
     this.applyConfig();
     this.mountBoard();
-    this.showBanner(`${this.state.current} turn`, `Day ${this.state.day} — resumed`, this.state.current, true);
+    this.showBanner(`${factionName(this.state.current)} turn`, `Day ${this.state.day} — resumed`, this.state.current, true);
     if (this.isHotseat() && getPrefs().handoff) this.openHandoff(this.state.current, `Day ${this.state.day} · resumed`);
     this.refresh();
     this.maybeStartAi();
@@ -276,7 +277,7 @@ export class GameController {
     this.localPlayer = enemyOf(payload.startState.current);
     this.mountBoard();
     this.showBanner(
-      `${this.state.current} turn`,
+      `${factionName(this.state.current)} turn`,
       `Day ${this.state.day} — replaying your opponent's moves`,
       this.state.current,
       true,
@@ -309,6 +310,7 @@ export class GameController {
 
   private applyConfig(): void {
     const c = this.config!;
+    setSides(c.kind === 'campaign' ? bookOf(c.mission).sides : undefined);
     this.aiPlayer = c.kind === 'campaign' || c.kind === 'skirmish' || c.kind === 'bootcamp' ? 'blue' : null;
     this.aiDifficulty =
       c.kind === 'skirmish'
@@ -358,6 +360,7 @@ export class GameController {
 
   /** Shared teardown for starting any fresh game. */
   private resetSession(): void {
+    setSides();
     this.aiToken += 1; // cancel any scheduled AI/replay steps
     this.replaying = false;
     this.lastShareUrl = null;
@@ -755,7 +758,7 @@ export class GameController {
 
     const roster = this.state.roster;
     // A factory, port or airbase builds its own list; a tile beside a
-    // Warmachine takes anything that can stand on it.
+    // Foundry takes anything that can stand on it.
     const at = this.mode.kind === 'building' ? this.mode.at : { x: 0, y: 0 };
     const types = BUILD_SITES.includes(site)
       ? BUILDABLE_UNITS.filter((t) => builtAt(t).includes(site) && (!roster || roster.includes(t)))
@@ -926,7 +929,7 @@ export class GameController {
       ? `<h2>${last ? `🏆 Book ${book.numeral} complete!` : `${missionLabel(index)} complete!`}</h2>
          <p class="medal-line">${starText(stars)}${hard ? ' <span class="hard-badge">HARD</span>' : ''}</p>
          <p class="briefing-text">${last ? book.ending : outcome}</p>`
-      : `<h2>Mission failed</h2><p class="briefing-text">Blue holds ${mission.name}. Regroup and try again.</p>`;
+      : `<h2>Mission failed</h2><p class="briefing-text">${factionName('blue')} holds ${mission.name}. Regroup and try again.</p>`;
 
     const after = won ? (STORY[index]?.after ?? []) : [];
     if (after.length) card.appendChild(renderStory(after));
@@ -991,9 +994,9 @@ export class GameController {
   private showSkirmishResult(winner: PlayerId): void {
     const card = this.dom.resultsContent;
     const hotseat = this.aiPlayer === null;
-    const title = hotseat ? `${winner === 'red' ? 'Red' : 'Blue'} wins!` : winner === this.aiPlayer ? 'Defeat' : 'Victory!';
+    const title = hotseat ? `${factionName(winner)} wins!` : winner === this.aiPlayer ? 'Defeat' : 'Victory!';
     card.innerHTML = `<h2>${title}</h2><p class="briefing-text">${
-      winner === 'red' ? 'Red' : 'Blue'
+      factionName(winner)
     } took the field on day ${this.state.day}.</p>`;
 
     const again = document.createElement('button');
@@ -1255,7 +1258,7 @@ export class GameController {
           if (this.isHotseat() && getPrefs().handoff) {
             this.openHandoff(ev.player, `Day ${ev.day} · income $${ev.income}`);
           } else {
-            this.showBanner(`${ev.player} turn`, `Day ${ev.day} — income $${ev.income} — ${hint}`, ev.player, true);
+            this.showBanner(`${factionName(ev.player)} turn`, `Day ${ev.day} — income $${ev.income} — ${hint}`, ev.player, true);
           }
           break;
         }
@@ -1273,7 +1276,7 @@ export class GameController {
             sfx.defeat();
             haptic.warning();
           }
-          this.showBanner(`${ev.winner} wins!`, `Day ${this.state.day}`, ev.winner, false);
+          this.showBanner(`${factionName(ev.winner)} wins!`, `Day ${this.state.day}`, ev.winner, false);
           if (this.localPlayer === null) {
             // Let the banner land, then show the result dialog.
             const token = this.aiToken;
@@ -1337,8 +1340,8 @@ export class GameController {
 
   /** Local two-player: hide the board until the next player takes the device. */
   private openHandoff(player: PlayerId, detail: string): void {
-    const name = player === 'red' ? 'Red' : 'Blue';
-    this.dom.handoff.className = player;
+    const name = factionName(player);
+    this.dom.handoff.className = factionOf(player);
     this.dom.handoffTitle.textContent = `${name.toUpperCase()}'S TURN`;
     this.dom.handoffSub.textContent = `Pass the device to ${name}. ${detail}.`;
     this.dom.handoffReady.textContent = `I'm ${name}, ready`;
@@ -1348,13 +1351,13 @@ export class GameController {
   private closeHandoff(): void {
     this.dom.handoff.classList.add('hidden');
     const s = this.state;
-    this.showBanner(`${s.current} turn`, `Day ${s.day}`, s.current, true);
+    this.showBanner(`${factionName(s.current)} turn`, `Day ${s.day}`, s.current, true);
   }
 
-  private showBanner(title: string, sub: string, player: string, autoFade: boolean): void {
+  private showBanner(title: string, sub: string, player: PlayerId, autoFade: boolean): void {
     const banner = this.dom.banner;
     window.clearTimeout(this.bannerTimer);
-    banner.className = player;
+    banner.className = factionOf(player);
     banner.innerHTML = `<div>${title.toUpperCase()}</div><div class="sub">${sub}</div>`;
     if (autoFade) {
       this.bannerTimer = window.setTimeout(() => {
@@ -1402,10 +1405,18 @@ export class GameController {
     this.dom.hudTitle.textContent = this.sessionTitle();
     this.dom.hudGoal.textContent = this.objectiveHint() ?? '';
     this.dom.dayLabel.textContent = compact ? `D${s.day}` : `Day ${s.day}`;
-    this.dom.turnChip.textContent = s.winner ? `${s.winner} wins` : compact ? s.current : `${s.current}'s turn`;
-    this.dom.turnChip.className = `chip ${s.winner ?? s.current}`;
-    this.dom.fundsRed.textContent = compact ? `$${s.funds.red}` : `Red $${s.funds.red}`;
-    this.dom.fundsBlue.textContent = compact ? `$${s.funds.blue}` : `Blue $${s.funds.blue}`;
+    this.dom.turnChip.textContent = s.winner
+      ? `${factionName(s.winner)} wins`
+      : compact
+        ? factionName(s.current)
+        : `${factionName(s.current)}'s turn`;
+    this.dom.turnChip.className = `chip ${factionOf(s.winner ?? s.current)}`;
+    const funds = (el: HTMLElement, p: PlayerId) => {
+      el.textContent = compact ? `$${s.funds[p]}` : `${factionName(p)} $${s.funds[p]}`;
+      el.className = `stat funds-${factionOf(p)}`;
+    };
+    funds(this.dom.fundsRed, 'red');
+    funds(this.dom.fundsBlue, 'blue');
     this.dom.endTurnBtn.disabled = s.winner !== null || this.isAiTurn() || this.isRemoteTurn();
     const left = s.units.filter((u) => u.owner === s.current && !u.acted).length;
     this.dom.nextUnitBtn.textContent = left > 0 ? `Next (${left})` : 'Next';
@@ -1431,7 +1442,7 @@ export class GameController {
     }
     const tile = tileAt(this.state, pos.x, pos.y);
     const td = TERRAIN_DATA[tile.terrain];
-    const ownerText = td.capturable ? ` · ${tile.owner ?? 'neutral'}` : '';
+    const ownerText = td.capturable ? ` · ${tile.owner ? factionName(tile.owner) : 'neutral'}` : '';
     this.dom.tileInfo.innerHTML = `
       <div class="row"><span>${td.name}${ownerText}</span><span>${'★'.repeat(td.defenseStars) || '—'}</span></div>
       ${td.capturable ? `<div class="row"><span>Income${tile.level && tile.level > 1 ? ` · level ${tile.level}` : ''}</span><span>$${tileIncome(tile)}</span></div>` : ''}
@@ -1458,7 +1469,7 @@ export class GameController {
       }
     }
     this.dom.unitInfo.innerHTML = `
-      <div class="row"><span><b>${ud.name}</b> (${unit.owner})</span><span>${visualHp(unit)}/10 HP</span></div>
+      <div class="row"><span><b>${ud.name}</b> (${factionName(unit.owner)})</span><span>${visualHp(unit)}/10 HP</span></div>
       <div class="row"><span>Move ${ud.move}</span><span>Range ${range}</span></div>
       ${unit.acted && unit.owner === this.state.current ? '<div class="row"><span>Already acted</span></div>' : ''}
       ${unit.cargo?.length ? `<div class="row"><span>Carrying</span><span>${unit.cargo.map((c) => UNIT_DATA[c.type].name).join(', ')}</span></div>` : ''}

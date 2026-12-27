@@ -34,6 +34,11 @@ fallback (long-press the map title).
 
 ### Books
 
+Names below that come from the series (Warmachine, Lancer, Vulture, Spider,
+Blockade, Vengeance) describe what a mechanic is modelled on. In the game
+they are the Foundry, Rail Tank, Magpie, Strider and Barricade: series names
+are never shipped.
+
 Each Book is a campaign the size of one Battalion game (10–12 missions +
 bonus), introducing what that game introduced. Book I exists.
 
@@ -41,8 +46,8 @@ bonus), introducing what that game introduced. Book I exists.
 |---|---|---|---|
 | **I — The Valley** (shipped) | Head-2-Head / early Nemesis | the 8 core units, capture, income, fog, objectives | 24 in 3 acts |
 | **II — Skies and Seas** | Nemesis | Rocket Truck, Stealth Tank, Turrets, Air and Sea Control, Albatross air transport, **naval**: Intrepid, Hunter, Corvette, U-Boat, Battlecruiser, Leviathan barge; Condor Bomber; Oil Refinery income tiers; shores, shallows, bridges, cliffs | 12 + bonus |
-| **III — Warmachine** | Skirmish / Ghosts / Arena | Warmachine + Ore Deposits (Blitz mode), Jammer, Spider Tank, Lancer Tank, Vulture Drone, Blockades, volcanoes, high ground, canyons; playing as the *other* side | 12 + bonus |
-| **IV — Vengeance** | Vengeance | nothing new; a third faction, every unit, every mode, hard by default | 12 + bonus |
+| **III — Ash and Ore** | Skirmish / Ghosts / Arena | Warmachine + Ore Deposits (Blitz mode), Jammer, Spider Tank, Lancer Tank, Vulture Drone, Blockades, volcanoes, high ground, canyons; playing as the *other* side | 12 + bonus |
+| **IV — The Third Flag** | Vengeance | nothing new; a third faction, every unit, every mode, hard by default | 12 + bonus |
 
 Pacing rule inside a Book, copied from Nemesis: 1–3 fight with given units
 (no building), 4 first base you can build from, 5 big symmetrical map, 6

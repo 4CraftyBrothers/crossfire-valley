@@ -34,9 +34,9 @@ interface UnitMods {
   courage?: number;      // + fraction damage on its counter-attacks
   noCounter?: boolean;   // Blind Spot: never counter-attacks            (Condor)
   counterBattery?: boolean; // indirect unit returns fire on indirect attackers in its range
-  stun?: boolean;        // targets never counter this unit's attacks    (Spider)
-  scavenge?: boolean;    // may act again after a kill, once per turn    (Vulture)
-  piercing?: number;     // fraction of damage also dealt to the unit directly behind the target (Lancer)
+  stun?: boolean;        // targets never counter this unit's attacks    (Strider)
+  scavenge?: boolean;    // may act again after a kill, once per turn    (Magpie)
+  piercing?: number;     // fraction of damage also dealt to the unit directly behind the target (Rail Tank)
   submerged?: boolean;   // only antiSub attackers can target it         (U-Boat)
   antiSub?: boolean;     // may target submerged units                   (Hunter, Rocket Truck, Condor)
   massiveHull?: boolean; // cannot enter shallows                        (Corvette, Battlecruiser)
@@ -143,7 +143,7 @@ E6, E7 respectively and follow the same pattern.
 E3 transports (`cargo`, load/unload commands, Control buildings gate the
 transport types); E4 sea capture by Intrepid-class units and oil rigs; E5
 cloaking (`cloaked` state, reveal rules in `vision.ts`); E6 Control
-discounts; E7 Warmachine (Constructor/Extractor/Linchpin, ore tiles, Blitz
+discounts; E7 Foundry (Constructor/Extractor/Linchpin, ore tiles, Blitz
 maps with no factories); E8 the remaining specialists. Each is a flag here
 plus one rule in the file named above.
 
@@ -221,7 +221,7 @@ plus one rule in the file named above.
 
 ## E7 — Blitz mode (implemented)
 
-- `warmachine`: move 3 treads, range 1, very tough, `unbuildable`, with
+- `foundry`: move 3 treads, range 1, very tough, `unbuildable`, with
   `mods.builder` (builds a unit on an empty neighbouring tile — anything
   in the roster that can stand there; the build is its action),
   `mods.extractor: 1500` (income at turn start while on an `o` ore
@@ -231,6 +231,6 @@ plus one rule in the file named above.
 - `canBuildAt` is true next to a ready builder; `constructorFor` and
   `constructorCanBuild` (game.ts) drive the engine, the build menu and
   the AI.
-- AI: a Warmachine heads for free ore (its own goal field), builds once
+- AI: a Foundry heads for free ore (its own goal field), builds once
   it's on ore (before other units move, since building is its turn), and
   weighs threats to it three times as heavily.

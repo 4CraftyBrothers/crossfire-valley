@@ -5,7 +5,7 @@ import { validateMapDef } from './serialize';
 import { createGame, tileAt, unitById } from './state';
 import type { GameState, MapDef } from './types';
 
-// No factories: each side has a Warmachine, and there is ore to mine.
+// No factories: each side has a Foundry, and there is ore to mine.
 const BLITZ: MapDef = {
   name: 'Blitz',
   grid: ['H.o.....', '........', '..w.....', '.....o..', '.......H'],
@@ -14,8 +14,8 @@ const BLITZ: MapDef = {
     { x: 7, y: 4, owner: 'blue' },
   ],
   units: [
-    { type: 'warmachine', owner: 'red', x: 1, y: 1 },
-    { type: 'warmachine', owner: 'blue', x: 6, y: 3 },
+    { type: 'foundry', owner: 'red', x: 1, y: 1 },
+    { type: 'foundry', owner: 'blue', x: 6, y: 3 },
     { type: 'infantry', owner: 'blue', x: 7, y: 3 },
   ],
   startingFunds: 5000,
@@ -23,7 +23,7 @@ const BLITZ: MapDef = {
 const at = (s: GameState, x: number, y: number) => s.units.find((u) => u.x === x && u.y === y)!;
 
 describe('blitz', () => {
-  it('a Warmachine builds on a free neighbouring tile, and that is its turn', () => {
+  it('a Foundry builds on a free neighbouring tile, and that is its turn', () => {
     expect(validateMapDef(BLITZ)).toEqual([]);
     const s = createGame(BLITZ);
     const wm = at(s, 1, 1);
@@ -40,7 +40,7 @@ describe('blitz', () => {
   });
 
   it('won’t put a unit where it can’t stand', () => {
-    const s = createGame({ ...BLITZ, startingFunds: 20000, units: [{ type: 'warmachine', owner: 'red', x: 1, y: 2 }, BLITZ.units[1], BLITZ.units[2]] });
+    const s = createGame({ ...BLITZ, startingFunds: 20000, units: [{ type: 'foundry', owner: 'red', x: 1, y: 2 }, BLITZ.units[1], BLITZ.units[2]] });
     expect(() => applyCommand(s, { kind: 'build', at: { x: 2, y: 2 }, unitType: 'lightTank' })).toThrow(/Cannot build that here/);
     expect(applyCommand(s, { kind: 'build', at: { x: 2, y: 2 }, unitType: 'helicopter' }).events[0].type).toBe('built');
   });
@@ -55,7 +55,7 @@ describe('blitz', () => {
     expect(r.state.funds.red - before).toBe(1000 + 1500); // HQ + ore
   });
 
-  it('losing the last Warmachine loses the game, even with troops left', () => {
+  it('losing the last Foundry loses the game, even with troops left', () => {
     let s = createGame({ ...BLITZ, units: [...BLITZ.units, { type: 'bomber', owner: 'red', x: 5, y: 2 }] });
     const blueWm = at(s, 6, 3);
     blueWm.hp = 10;
@@ -64,7 +64,7 @@ describe('blitz', () => {
     expect(s.units.some((u) => u.owner === 'blue')).toBe(true); // the infantry is still standing
   });
 
-  it('the AI drives its Warmachine onto ore, then builds from there', () => {
+  it('the AI drives its Foundry onto ore, then builds from there', () => {
     let s = createGame(BLITZ);
     let built = false;
     for (let i = 0; i < 200 && s.day <= 4 && !s.winner; i++) {
@@ -72,7 +72,7 @@ describe('blitz', () => {
       if (cmd.kind === 'build' && s.current === 'red') built = true;
       s = applyCommand(s, cmd).state;
     }
-    const wm = s.units.find((u) => u.owner === 'red' && u.type === 'warmachine')!;
+    const wm = s.units.find((u) => u.owner === 'red' && u.type === 'foundry')!;
     expect(tileAt(s, wm.x, wm.y).terrain).toBe('ore');
     expect(built).toBe(true);
   });

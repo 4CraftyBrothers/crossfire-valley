@@ -51,12 +51,12 @@ export type UnitType =
   | 'fighter'
   | 'bomber'
   | 'turret'
-  | 'warmachine'
-  | 'spider'
-  | 'lancer'
-  | 'vulture'
+  | 'foundry'
+  | 'strider'
+  | 'railTank'
+  | 'magpie'
   | 'jammer'
-  | 'blockade';
+  | 'barricade';
 
 export type MoveClass = 'foot' | 'tires' | 'treads' | 'air' | 'sea';
 

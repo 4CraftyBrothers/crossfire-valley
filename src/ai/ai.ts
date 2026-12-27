@@ -17,7 +17,7 @@ export type AiDifficulty = 'easy' | 'normal' | 'hard';
  * first, then factories build, then the turn ends.
  */
 export function nextAiCommand(state: GameState, difficulty: AiDifficulty = 'normal'): Command {
-  // A Warmachine settled on ore builds before anything moves (building is its turn).
+  // A Foundry settled on ore builds before anything moves (building is its turn).
   const construct = chooseConstructorBuild(state, difficulty);
   if (construct) return construct;
   const ready = state.units.filter((u) => u.owner === state.current && !u.acted);
@@ -70,7 +70,7 @@ function bestUnitCommand(state: GameState, ready: Unit[], difficulty: AiDifficul
       const [x, y] = k.split(',').map(Number);
       const moved = x !== unit.x || y !== unit.y;
       const stars = TERRAIN_DATA[tileAt(state, x, y).terrain].defenseStars;
-      // A linchpin (Warmachine) is the whole game: guard it three times as hard.
+      // A linchpin (Foundry) is the whole game: guard it three times as hard.
       const guard = modsOf(unit.type).linchpin ? 3 : 1;
       const danger = caution === 0 ? 0 : guard * caution * threatAt(state, unit, x, y, enemies);
 
@@ -513,7 +513,7 @@ function chooseUpgrade(state: GameState, difficulty: AiDifficulty): Command | nu
 }
 
 /**
- * Blitz: a ready Warmachine that is already on ore (or has no ore to go to)
+ * Blitz: a ready Foundry that is already on ore (or has no ore to go to)
  * builds on a free neighbouring tile, choosing the unit like a factory would.
  */
 function chooseConstructorBuild(state: GameState, difficulty: AiDifficulty): Command | null {
@@ -633,9 +633,9 @@ function chooseBuildType(state: GameState, difficulty: AiDifficulty): UnitType |
   if (enemyCloaks > 0 && mine2('jammer') === 0 && allowed(state, 'jammer') && funds >= UNIT_DATA.jammer.cost) return 'jammer';
   if (difficulty !== 'easy') {
     const mountains = state.tiles.filter((t) => t.terrain === 'mountain' || t.terrain === 'ridge').length;
-    if (allowed(state, 'spider') && mountains >= 6 && mine2('spider') < 2 && funds >= UNIT_DATA.spider.cost) return 'spider';
-    if (allowed(state, 'lancer') && tanks >= 2 && mine2('lancer') < tanks / 2 && funds >= UNIT_DATA.lancer.cost) return 'lancer';
-    if (allowed(state, 'vulture') && state.day >= 4 && mine2('vulture') < 2 && funds >= UNIT_DATA.vulture.cost) return 'vulture';
+    if (allowed(state, 'strider') && mountains >= 6 && mine2('strider') < 2 && funds >= UNIT_DATA.strider.cost) return 'strider';
+    if (allowed(state, 'railTank') && tanks >= 2 && mine2('railTank') < tanks / 2 && funds >= UNIT_DATA.railTank.cost) return 'railTank';
+    if (allowed(state, 'magpie') && state.day >= 4 && mine2('magpie') < 2 && funds >= UNIT_DATA.magpie.cost) return 'magpie';
   }
 
   // Rocket trucks answer ships and aircraft from behind the line.

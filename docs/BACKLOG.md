@@ -38,13 +38,13 @@ Status legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[?]` needs Jame
 - [x] C2 Book II campaign: 12 missions + bonus in three acts (PRs #34–#36), with hints, dialogue, and balance-report runs. Still open under C2: new coastal skirmish maps, Boot Camp lesson 8 (transports and sea).
 - [x] C2 remainder (PR #37): coastal skirmish maps Sapphire Sound and Pearl Bay (mirror-symmetric), Boot Camp lesson 8 (transports and sea). 12 missions + bonus, paced per MASTER_PLAN §1; new skirmish maps with coasts; guide entries; balance report; Boot Camp lesson 8.
 
-## Book III — Warmachine
+## Book III — Ash and Ore
 
-- [x] E7 Blitz mode (PR #38): Warmachine (builds beside itself, mines $1500/turn on ore `o`, linchpin: losing all of them loses), ore deposits, AI mines then builds and guards its Warmachine ×3. Blitz maps come with C3.
-- [x] E8 Specialists (PR #39): Spider, Lancer, Vulture, Jammer, Blockade; ash (hazard), ridge (high ground), canyon (no indirect fire). Original list: Spider (Stun, mountains), Lancer (Piercing), Vulture (Scavenge), Blockade, Turret; volcanoes (Hazard), high ground, canyons.
+- [x] E7 Blitz mode (PR #38): Foundry (builds beside itself, mines $1500/turn on ore `o`, linchpin: losing all of them loses), ore deposits, AI mines then builds and guards its Foundry ×3. Blitz maps come with C3.
+- [x] E8 Specialists (PR #39): Strider, Rail Tank, Magpie, Jammer, Barricade; ash (hazard), ridge (high ground), canyon (no indirect fire). Original list: Strider (Stun, mountains), Rail Tank (Piercing), Magpie (Scavenge), Barricade, Turret; volcanoes (Hazard), high ground, canyons.
 - [ ] C3 Book III content: 12 + bonus, playing the opposing faction; Blitz skirmish maps.
 
-## Book IV — Vengeance
+## Book IV — The Third Flag
 
 - [ ] C4 Book IV content: 12 + bonus, third faction palette, hard default, all modes; "complete every mission on hard" medal.
 

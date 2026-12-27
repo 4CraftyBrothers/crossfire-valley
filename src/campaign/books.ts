@@ -1,6 +1,7 @@
 import { BOOK_ONE_ROSTER, BOOK_THREE_UNITS, BUILDABLE_UNITS } from '../engine/data';
 import type { UnitType } from '../engine/types';
 import { BOOK_TWO_START } from './book2';
+import { DEFAULT_SIDES, type Sides } from './factions';
 import { ACTS, MISSIONS, type Act } from './missions';
 
 /**
@@ -21,6 +22,8 @@ export interface Book {
   ending: string;
   /** Scenery theme for the campaign map. */
   theme: 'valley' | 'coast';
+  /** Who you and the enemy play as on screen. */
+  sides: Sides;
 }
 
 export const BOOKS: Book[] = [
@@ -34,6 +37,7 @@ export const BOOKS: Book[] = [
     progressKey: 'tactics-clash-campaign',
     ending: 'Crossfire Valley is yours. Thanks for playing, Commander.',
     theme: 'valley',
+    sides: DEFAULT_SIDES,
   },
   {
     numeral: 'II',
@@ -44,6 +48,7 @@ export const BOOKS: Book[] = [
     progressKey: 'crossfire-valley-progress-2',
     ending: 'The coast is clear and the seas are ours. More to come, Commander.',
     theme: 'coast',
+    sides: DEFAULT_SIDES,
   },
 ];
 
