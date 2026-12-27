@@ -22,9 +22,9 @@ const attack = (s: GameState, a: { id: number; x: number; y: number }, targetId:
   applyCommand(s, { kind: 'move', unitId: a.id, to: { x: a.x, y: a.y }, action: { type: 'attack', targetId } });
 
 describe('Book III specialists', () => {
-  it('a Spider climbs mountains, and what it hits can’t shoot back', () => {
+  it('a Strider climbs mountains, and what it hits can’t shoot back', () => {
     const s = game([
-      { type: 'spider', owner: 'red', x: 2, y: 1 },
+      { type: 'strider', owner: 'red', x: 2, y: 1 },
       { type: 'lightTank', owner: 'blue', x: 3, y: 2 },
       { type: 'infantry', owner: 'blue', x: 7, y: 3 },
     ]);
@@ -33,9 +33,9 @@ describe('Book III specialists', () => {
     expect(r.events.filter((e) => e.type === 'damage')).toHaveLength(1); // no counter
   });
 
-  it('a Lancer’s shot carries through to the enemy behind', () => {
+  it('a Rail Tank’s shot carries through to the enemy behind', () => {
     const s = game([
-      { type: 'lancer', owner: 'red', x: 1, y: 2 },
+      { type: 'railTank', owner: 'red', x: 1, y: 2 },
       { type: 'infantry', owner: 'blue', x: 2, y: 2 },
       { type: 'infantry', owner: 'blue', x: 3, y: 2 },
     ]);
@@ -44,9 +44,9 @@ describe('Book III specialists', () => {
     expect(unitById(r.state, behind)!.hp).toBeLessThan(100);
   });
 
-  it('a Vulture that makes a kill may act again', () => {
+  it('a Magpie that makes a kill may act again', () => {
     const s = game([
-      { type: 'vulture', owner: 'red', x: 1, y: 2 },
+      { type: 'magpie', owner: 'red', x: 1, y: 2 },
       { type: 'infantry', owner: 'blue', x: 2, y: 2 },
       { type: 'infantry', owner: 'blue', x: 6, y: 3 },
     ]);
@@ -65,10 +65,10 @@ describe('Book III specialists', () => {
     expect(canSeeUnit(s, 'red', at(s, 6, 2))).toBe(false);
   });
 
-  it('a Blockade never moves, never fires, and never shoots back', () => {
+  it('a Barricade never moves, never fires, and never shoots back', () => {
     const s = game([
       { type: 'infantry', owner: 'red', x: 1, y: 2 },
-      { type: 'blockade', owner: 'blue', x: 2, y: 2 },
+      { type: 'barricade', owner: 'blue', x: 2, y: 2 },
       { type: 'infantry', owner: 'blue', x: 6, y: 3 },
     ]);
     const wall = at(s, 2, 2);

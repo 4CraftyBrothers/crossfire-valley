@@ -1,3 +1,4 @@
+import { FACTIONS, factionOf } from '../campaign/factions';
 import { CAPTURE_POINTS, modsOf } from '../engine/data';
 import { tileAt, unitById, visualHp } from '../engine/state';
 import type { GameState, PlayerId, Tile, Unit } from '../engine/types';
@@ -5,10 +6,8 @@ import type { GameState, PlayerId, Tile, Unit } from '../engine/types';
 export const TILE = 48;
 
 /** Style #13: top-down, shaded, gritty, team-readable. */
-const PLAYER_COLORS: Record<PlayerId, { top: string; mid: string; dark: string }> = {
-  red: { top: '#c94e39', mid: '#a83c2b', dark: '#6e2418' },
-  blue: { top: '#3f6bb0', mid: '#345a95', dark: '#203a63' },
-};
+/** A side's colours, whichever faction it is playing as. */
+const playerColors = (p: PlayerId) => FACTIONS[factionOf(p)];
 
 const NEUTRAL = { top: '#8a8578', mid: '#7a7568', dark: '#55524a' };
 const OLIVE = { top: '#6b6f4a', dark: '#44472f' };
@@ -70,7 +69,7 @@ export function setRenderOptions(opts: Partial<typeof renderOptions>): void {
 
 /**
  * Team shape for colour-blind players: Red is a triangle, Blue a square,
- * in white with a dark outline so it reads on any tile.
+ * Violet a diamond, in white with a dark outline so it reads on any tile.
  */
 function drawTeamMark(ctx: CanvasRenderingContext2D, x: number, y: number, owner: PlayerId): void {
   ctx.save();
@@ -78,10 +77,17 @@ function drawTeamMark(ctx: CanvasRenderingContext2D, x: number, y: number, owner
   ctx.strokeStyle = 'rgba(10, 14, 20, 0.9)';
   ctx.fillStyle = '#ffffff';
   ctx.beginPath();
-  if (owner === 'red') {
+  const faction = factionOf(owner);
+  if (faction === 'red') {
     ctx.moveTo(x + 5, y);
     ctx.lineTo(x + 10, y + 9);
     ctx.lineTo(x, y + 9);
+    ctx.closePath();
+  } else if (faction === 'violet') {
+    ctx.moveTo(x + 5, y - 1);
+    ctx.lineTo(x + 10.5, y + 4.5);
+    ctx.lineTo(x + 5, y + 10);
+    ctx.lineTo(x - 0.5, y + 4.5);
     ctx.closePath();
   } else {
     ctx.rect(x + 0.5, y + 0.5, 8.5, 8.5);
@@ -529,7 +535,7 @@ function drawTree(ctx: CanvasRenderingContext2D, cx: number, cy: number, size: n
 }
 
 function ownerColors(tile: Tile) {
-  return tile.owner ? PLAYER_COLORS[tile.owner] : NEUTRAL;
+  return tile.owner ? playerColors(tile.owner) : NEUTRAL;
 }
 
 function drawBuilding(
@@ -1049,7 +1055,7 @@ const SPRITES: Record<Unit['type'], SpriteFn> = {
     ctx.beginPath(); ctx.arc(X(24), Y(25), 8 * u, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   },
 
-  warmachine(ctx, X, Y, u, col, m) {
+  foundry(ctx, X, Y, u, col, m) {
     // A mobile base: wide twin tracks, a deck with a crane arm and a hatch.
     shadowEl(ctx, X, Y, u, 25, 26, 20, 20, 0.32);
     treads(ctx, X, Y, u, [3, 38], 3, 45, 7, m);
@@ -1071,7 +1077,7 @@ const SPRITES: Record<Unit['type'], SpriteFn> = {
     ctx.beginPath(); ctx.arc(X(24), Y(15), 2.4 * u, 0, Math.PI * 2); ctx.fill();
   },
 
-  spider(ctx, X, Y, u, col) {
+  strider(ctx, X, Y, u, col) {
     // A round hull on six jointed legs.
     ctx.strokeStyle = '#2a2b30';
     ctx.lineWidth = 2 * u;
@@ -1093,14 +1099,14 @@ const SPRITES: Record<Unit['type'], SpriteFn> = {
     ctx.fillStyle = '#ffd23e';
     ctx.beginPath(); ctx.arc(X(24), Y(24), 1.8 * u, 0, Math.PI * 2); ctx.fill();
   },
-  lancer(ctx, X, Y, u, col, m) {
+  railTank(ctx, X, Y, u, col, m) {
     shadowEl(ctx, X, Y, u, 25, 26, 14, 18);
     treads(ctx, X, Y, u, [10, 30], 5, 43, 8, m);
     tankHull(ctx, X, Y, u, col, false);
     gunBarrel(ctx, X, Y, u, 24, 24, 24, 0, 3.6); // a long lance of a gun
     turretHex(ctx, X, Y, u, col, 27, 8);
   },
-  vulture(ctx, X, Y, u, col) {
+  magpie(ctx, X, Y, u, col) {
     // A small swept drone.
     shadowEl(ctx, X, Y, u, 27, 30, 10, 5, 0.2);
     ctx.fillStyle = hullGrad(ctx, X, Y, col, 10, 12, 38, 36);
@@ -1128,7 +1134,7 @@ const SPRITES: Record<Unit['type'], SpriteFn> = {
     ctx.fillStyle = 'rgba(126, 214, 232, 0.35)';
     ctx.beginPath(); ctx.arc(X(24), Y(22), 3 * u, 0, Math.PI * 2); ctx.fill();
   },
-  blockade(ctx, X, Y, u) {
+  barricade(ctx, X, Y, u) {
     // Concrete blocks and wire.
     shadowEl(ctx, X, Y, u, 25, 28, 20, 10, 0.3);
     ctx.fillStyle = '#8a8578';
@@ -1400,7 +1406,7 @@ function drawUnit(
   const u = TILE / 48;
   const X: Pt = (v) => v * u;
   const Y: Pt = (v) => v * u;
-  SPRITES[unit.type](ctx, X, Y, u, PLAYER_COLORS[unit.owner], motion);
+  SPRITES[unit.type](ctx, X, Y, u, playerColors(unit.owner), motion);
   ctx.restore();
 
   if (renderOptions.teamMarkers) drawTeamMark(ctx, px + 3, py + 3, unit.owner);

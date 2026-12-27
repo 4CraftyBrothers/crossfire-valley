@@ -3,6 +3,7 @@ import { ACTS, MISSIONS, objectiveText } from '../campaign/missions';
 import { renderCampaignMap, type MapNode } from './campaignMap';
 import { LESSONS, lessonsDone } from '../campaign/bootcamp';
 import { BOOKS, actsOf, bookOf, missionLabel, type Book } from '../campaign/books';
+import { setSides } from '../campaign/factions';
 import { STORY } from '../campaign/story';
 import { renderStory } from './storyView';
 import {
@@ -347,6 +348,7 @@ export class App {
   private show(name: ScreenName): void {
     this.current = name;
     sfx.inGame(name === 'game');
+    if (name !== 'game') setSides(); // the editor and menus always show Red and Blue
     for (const [k, node] of Object.entries(this.screens)) node.classList.toggle('active', k === name);
   }
 

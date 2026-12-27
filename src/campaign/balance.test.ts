@@ -27,8 +27,11 @@ describe('campaign balance report', () => {
       return state;
     };
 
+    // BALANCE=38-50 limits the report to those missions (1-based) while tuning.
+    const [from, to] = (process.env.BALANCE ?? `1-${MISSIONS.length}`).split('-').map(Number);
     const rows: string[] = [];
     for (const [i, m] of MISSIONS.entries()) {
+      if (i + 1 < from || i + 1 > (to ?? from)) continue;
       const state = play(m, 'hard');
       const red = state.units.filter((u) => u.owner === 'red').length;
       const blue = state.units.filter((u) => u.owner === 'blue').length;
@@ -45,6 +48,6 @@ describe('campaign balance report', () => {
       rows.push(line);
     }
     console.log('\n' + rows.join('\n') + '\n');
-    expect(rows).toHaveLength(MISSIONS.length);
+    expect(rows).toHaveLength((to ?? from) - from + 1);
   });
 });

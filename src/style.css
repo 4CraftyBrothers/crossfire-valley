@@ -1,6 +1,7 @@
 :root {
   --red: #d8442e;
   --blue: #2e6fd8;
+  --violet: #8a4fc0;
   --bg: #1b2430;
   --panel: #263140;
   --panel-line: #38465a;
@@ -352,6 +353,10 @@ body {
   color: #ff9a8c;
 }
 
+.funds-violet {
+  color: #d0a5f2;
+}
+
 .funds-blue {
   color: #93b8ff;
 }
@@ -371,6 +376,10 @@ body {
 
 .chip.blue {
   background: var(--blue);
+}
+
+.chip.violet {
+  background: var(--violet);
 }
 
 #playfield {
@@ -726,6 +735,10 @@ body {
 
 #banner.blue {
   color: #8ab4ff;
+}
+
+#banner.violet {
+  color: #d0a5f2;
 }
 
 #banner .sub {
@@ -1278,6 +1291,14 @@ html.reduce-motion .dmg-pop {
   color: #9cc2ff;
 }
 
+#handoff.violet {
+  background: radial-gradient(circle at 50% 40%, #40235c, #10161f 70%);
+}
+
+#handoff.violet .handoff-title {
+  color: #d0a5f2;
+}
+
 #handoff .menu-btn {
   align-items: center;
   text-align: center;
@@ -1524,6 +1545,10 @@ html.reduce-motion .dmg-pop {
 
 .story-line.side-red .portrait {
   background: radial-gradient(circle at 35% 30%, #e8694f, #8f3526);
+}
+
+.story-line.side-violet .portrait {
+  background: radial-gradient(circle at 35% 30%, #a873d6, #5a2f80);
 }
 
 .story-line.side-blue .portrait {

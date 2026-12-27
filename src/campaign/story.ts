@@ -1,4 +1,4 @@
-import type { PlayerId } from '../engine/types';
+import type { Faction } from './factions';
 
 /** The cast. Original characters; portraits are initials until the art pass. */
 export const SPEAKERS = {
@@ -7,7 +7,7 @@ export const SPEAKERS = {
   orlen: { name: 'Gen. Vass Orlen', role: 'Blue high command', side: 'blue', initials: 'VO' },
   grey: { name: 'Maj. Tamsin Grey', role: 'Blue field commander', side: 'blue', initials: 'TG' },
   kade: { name: 'Cdre. Idris Kade', role: 'Blue coastal fleet', side: 'blue', initials: 'IK' },
-} as const satisfies Record<string, { name: string; role: string; side: PlayerId; initials: string }>;
+} as const satisfies Record<string, { name: string; role: string; side: Faction; initials: string }>;
 
 export type SpeakerId = keyof typeof SPEAKERS;
 

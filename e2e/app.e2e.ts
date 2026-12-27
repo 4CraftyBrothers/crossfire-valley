@@ -13,7 +13,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { encodeMapDef } from '../src/engine/serialize';
 import type { GameState, MapDef } from '../src/engine/types';
 
-const PORT = 4173;
+// E2E_PORT lets several filtered runs (-t "...") go side by side.
+const PORT = Number(process.env.E2E_PORT ?? 4173);
 const BASE = `http://localhost:${PORT}`;
 
 const PHONE = { viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true };
@@ -37,9 +38,10 @@ async function waitForServer(): Promise<void> {
 }
 
 beforeAll(async () => {
-  server = spawn(process.platform === 'win32' ? 'npx.cmd' : 'npx', ['vite', '--port', String(PORT), '--strictPort'], {
+  // Run Vite directly, not through a shell: killing a shell on Windows
+  // would leave the server behind.
+  server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--port', String(PORT), '--strictPort'], {
     stdio: 'ignore',
-    shell: process.platform === 'win32',
   });
   await waitForServer();
   browser = await chromium.launch(process.env.E2E_BROWSER ? { channel: process.env.E2E_BROWSER } : {});
@@ -198,6 +200,20 @@ describe('full-game unlock', () => {
     expect(await page.locator('#campaign-map .map-paid').count()).toBe(0);
     await page.click('#campaign-map .map-node[data-index="12"]');
     await expect.poll(() => page.locator('#briefing-title').textContent()).toContain('Mission 13');
+    expect(errors).toEqual([]);
+    await ctx.close();
+  });
+});
+
+describe('factions', () => {
+  it('names and colours come from the session, and a normal skirmish is Red vs Blue', async () => {
+    const { ctx, page, errors } = await open(TABLET);
+    await page.click('#menu-skirmish');
+    await page.click('#skirmish-start');
+    await page.waitForSelector('#screen-game.active');
+    expect(await page.locator('#turn-chip').textContent()).toBe("Red's turn");
+    expect(await page.locator('#turn-chip.red').count()).toBe(1);
+    expect(await page.locator('#funds-blue').textContent()).toContain('Blue $');
     expect(errors).toEqual([]);
     await ctx.close();
   });

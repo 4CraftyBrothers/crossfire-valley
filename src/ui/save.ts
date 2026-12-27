@@ -1,4 +1,5 @@
 import type { AiDifficulty } from '../ai/ai';
+import { UNIT_DATA } from '../engine/data';
 import type { GameState, MapDef } from '../engine/types';
 
 export type SessionConfig =
@@ -25,7 +26,9 @@ export function loadSave(): SaveGame | null {
     const raw = localStorage.getItem(SAVE_KEY);
     if (!raw) return null;
     const save = JSON.parse(raw) as SaveGame;
-    return save.version === 1 && save.state && save.config ? save : null;
+    if (save.version !== 1 || !save.state || !save.config) return null;
+    // A save from a build with units this one doesn't know can't be drawn or played.
+    return save.state.units.every((u) => u.type in UNIT_DATA) ? save : null;
   } catch {
     return null;
   }
